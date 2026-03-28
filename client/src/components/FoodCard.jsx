@@ -69,6 +69,9 @@ const FoodCard = ({ food, onPick, onDeliver, role }) => {
   const { user } = useAuth();
   const isVolunteer = role === 'volunteer';
 
+  const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000/api';
+  const IMAGE_BASE = API_URL.replace('/api', '/api/uploads');
+
   const distance = user?.location ? getDistance(
     user.location.lat,
     user.location.lng,
@@ -82,7 +85,7 @@ const FoodCard = ({ food, onPick, onDeliver, role }) => {
       {food.image ? (
         <div className="h-40 w-full relative overflow-hidden">
           <img 
-            src={`http://127.0.0.1:5000/api/uploads/${food.image}`} 
+            src={`${IMAGE_BASE}/${food.image}`} 
             alt={food.title} 
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
           />
